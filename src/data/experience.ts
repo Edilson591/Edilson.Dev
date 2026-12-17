@@ -5,7 +5,7 @@ export const experiences: Experience[] = [
     id: "1",
     company: "Empresa de Plataforma Educacional",
     role: "Desenvolvedor Full-Stack (PJ)",
-    period: "2025 - Presente",
+    period: "2025 - 2026",
     description:
       "Atuação no desenvolvimento e manutenção de uma plataforma educacional, trabalhando no back-end com Laravel/PHP e no front-end com React. Responsável pela implementação de novas funcionalidades, correção de bugs, integração com APIs e melhoria de performance do sistema. Participação na definição de regras de negócio e evolução contínua da aplicação.",
     technologies: ["Laravel", "PHP", "MySQL", "JavaScript", "JQuery"],

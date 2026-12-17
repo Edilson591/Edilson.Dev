@@ -7,10 +7,15 @@ import { useTranslation } from '@/context/Transalation/TranslationContext';
 export function Footer() {
   const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
+  const isHome = window.location.pathname === '/';
 
 
 
   const handleNavClick = (to: string) => {
+    if (!isHome) {
+      window.location.href = `/#${to}`;
+      return;
+    }
     const element = document.getElementById(to);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -25,8 +30,9 @@ export function Footer() {
             {/* Brand */}
             <div className="space-y-4">
               <motion.a
-                href="#hero"
+                href="/#hero"
                 onClick={(e) => {
+                  if (!isHome) return;
                   e.preventDefault();
                   handleNavClick('hero');
                 }}

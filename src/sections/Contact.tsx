@@ -23,21 +23,31 @@ export function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
 
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      Toast.error(lang === 'pt' ? "Formulário temporariamente indisponível" : "Form temporarily unavailable");
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
       await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        serviceId,
+        templateId,
         {
           name: formData.name,
+          from_name: formData.name,
           email: formData.email,
-          message: formData.message ?? "messagem vazia",
+          reply_to: formData.email,
+          message: formData.message,
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        { publicKey },
       );
 
       Toast.success(lang === 'pt' ? "Mensagem enviada com sucesso!" : "Message sent successfully!");
-      setIsSubmitting(false);
-
       setIsSubmitted(true);
       setFormData({ name: "", email: "", message: "" });
 
@@ -45,9 +55,19 @@ export function Contact() {
       setTimeout(() => setIsSubmitted(false), 5000);
     } catch (error) {
       console.error("Error sending email:", error);
-      Toast.error(lang === 'pt' ? "Erro ao enviar mensagem" : "Error sending message");
-      setIsSubmitting(false);
+      const emailJsError = error as { status?: number; text?: string };
+      if (emailJsError.status === 412) {
+        Toast.error(lang === 'pt'
+          ? "Serviço de e-mail desconectado. Reconecte a conta no EmailJS."
+          : "Email service disconnected. Reconnect the account in EmailJS.");
+        setIsSubmitted(false);
+        return;
+      }
+      const details = emailJsError.text ? `: ${emailJsError.text}` : emailJsError.status ? ` (${emailJsError.status})` : '';
+      Toast.error(`${lang === 'pt' ? "Erro ao enviar mensagem" : "Error sending message"}${details}`);
       setIsSubmitted(false);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 

@@ -6,7 +6,7 @@ import { useTranslation } from "@/context/Transalation/TranslationContext";
 
 
 export function Hero() {
-  const handleScrollToAbout = () => {
+  const handleScrollToProjects = () => {
     const element = document.getElementById("projects");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -22,7 +22,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
+      className="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-24 pb-16"
     >
       {/* Background Effects */}
       <div className="absolute inset-0 overflow-hidden">
@@ -38,9 +38,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-4"
+            className="mb-5"
           >
-            <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium">
+             <span className="inline-block px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-semibold">
                {t.hero.greeting}
             </span>
           </motion.div>
@@ -50,9 +50,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-text mb-4"
+            className="sr-only"
           >
-            Edilson <span className="text-primary">Luciano</span>
+            Edilson Luciano
           </motion.h1>
 
           {/* Title */}
@@ -62,9 +62,8 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="mb-6"
           >
-            <h2 className="text-xl sm:text-2xl md:text-3xl text-text/80">
-              {t.hero.subtitle}{" "}
-              <span className="text-primary font-semibold">Full-Stack</span>
+            <h2 className="max-w-5xl text-balance text-4xl font-bold leading-tight text-text sm:text-5xl md:text-6xl">
+              {t.hero.subtitle}
             </h2>
           </motion.div>
 
@@ -73,7 +72,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.6 }}
-            className="text-text/70 text-base md:text-lg max-w-2xl mb-8 leading-relaxed"
+            className="text-text/75 text-base md:text-xl max-w-3xl mb-9 leading-relaxed"
           >
             {t.hero.description}
           </motion.p>
@@ -83,9 +82,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 mb-12"
+            className="flex w-full flex-col justify-center gap-4 mb-10 sm:w-auto sm:flex-row"
           >
-            <Button size="lg" onClick={handleScrollToAbout} className="group">
+            <Button size="lg" onClick={handleScrollToProjects} className="group">
               {t.hero.ctaProjects}
               <motion.span
                 className="ml-2 inline-block"

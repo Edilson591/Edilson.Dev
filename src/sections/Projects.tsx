@@ -14,13 +14,15 @@ export function Projects() {
       ...project,
       title: data.title,
       description: data.description,
+      challenge: (data as { challenge?: string }).challenge ?? project.challenge,
+      highlights: (data as { highlights?: string[] }).highlights ?? project.highlights,
       details: project.details
         ? { ...project.details, longDescription: (data as { longDescription?: string }).longDescription ?? project.details.longDescription }
         : undefined,
     };
   });
 
-  const featuredProject = translatedProjects.find((project) => project.featured);
+  const mainProjects = translatedProjects.filter((project) => project.featured);
   const otherProjects = translatedProjects.filter((project) => !project.featured);
 
   return (
@@ -31,14 +33,12 @@ export function Projects() {
           subtitle={t.projects.subtitle}
         />
 
-        {featuredProject && (
-          <div className="mb-10">
-            <ProjectCard project={featuredProject} index={0} featured />
-          </div>
-        )}
+        <div className="grid gap-8 lg:grid-cols-2">
+          {mainProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} featured />)}
+        </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-8">
           {otherProjects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index + 1} />
           ))}

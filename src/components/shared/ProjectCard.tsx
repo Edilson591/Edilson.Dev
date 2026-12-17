@@ -1,20 +1,13 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { ExternalLink, Github, Eye } from "lucide-react";
-import { useTranslation } from "@/context/Transalation/TranslationContext";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
-import { ProjectModal } from "@/components/shared/ProjectModal";
-import type { Project } from "@/types";
-import { cn } from "@/utils/cn";
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, ExternalLink, Github, TimerReset } from 'lucide-react';
+import { useTranslation } from '@/context/Transalation/TranslationContext';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { ProjectModal } from '@/components/shared/ProjectModal';
+import type { Project } from '@/types';
+import { cn } from '@/utils/cn';
 
 interface ProjectCardProps {
   project: Project;
@@ -25,142 +18,53 @@ interface ProjectCardProps {
 export function ProjectCard({ project, index, featured = false }: ProjectCardProps) {
   const { t } = useTranslation();
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const hasDetails = Boolean(project.details);
-  const hasLiveDemo = project.demoUrl && project.demoUrl !== "#";
+  const statusLabel = project.status ? t.projectCard[project.status] : null;
 
   return (
     <>
-      <motion.div
+      <motion.article
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: index * 0.1 }}
+        transition={{ duration: 0.5, delay: index * 0.08 }}
+        className="h-full"
       >
-        <Card className={cn("h-full flex flex-col overflow-hidden group relative", featured && "lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-stretch border-primary/50 shadow-lg shadow-primary/10")}>
-          {project.lastUpdated && <span className="absolute top-2 right-2 z-30 text-xs bg-primary text-text px-2 py-1 rounded-md">
-            {project.lastUpdated}
-          </span>}
-          {/* Image */}
-          <div className={cn("relative overflow-hidden", featured ? "h-64 lg:h-full" : "h-48")}>
-            <img
-              src={project.image}
-              alt={`Captura de tela do projeto ${project.title}`}
-              loading="lazy"
-              className="absolute inset-0 z-10 h-full w-full object-contain p-4"
-            />
-            <div className="w-full h-full bg-bg-secondary/50 flex items-center justify-center">
-              <span className="text-text/40 text-sm">{project.title}</span>
-            </div>
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileHover={{ opacity: 1 }}
-              className="absolute inset-0 bg-primary/20 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-            >
-              <div className="flex gap-3">
-                {hasDetails && !project.githubUrl && (
-                  <Button
-                    size="sm"
-                    variant="primary"
-                    onClick={() => setIsModalOpen(true)}
-                  >
-                    <Eye size={16} className="mr-1" />
-                    {t.projectCard.details}
-                  </Button>
-                )}
-                {hasLiveDemo &&  (
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-text transition-all duration-200 hover:bg-[#d99a2b] active:scale-95"
-                  >
-                    <ExternalLink size={16} className="mr-1" />
-                    Demo
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center rounded-lg border-2 border-primary px-3 py-1.5 text-sm font-medium text-primary transition-all duration-200 hover:bg-primary hover:text-text active:scale-95"
-                  >
-                    <Github size={16} className="mr-1" />
-                    {t.projectCard.code}
-                  </a>
-                )}
+        <Card className={cn('flex h-full flex-col overflow-hidden border-bg-secondary/30 transition-all hover:-translate-y-1 hover:border-primary/60 hover:shadow-xl', featured && 'border-primary/30')}>
+          <div className={cn('relative overflow-hidden bg-[#142552]', featured ? 'aspect-[16/9]' : 'aspect-[16/8]')}>
+            {project.image ? (
+              <img src={project.image} alt={`Captura de tela do projeto ${project.title}`} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
+            ) : (
+              <div className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_top_right,_rgba(234,172,53,0.35),_transparent_45%)] p-8 text-white">
+                <div className="w-full max-w-sm rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-sm">
+                  <div className="mb-4 flex items-center gap-3"><TimerReset className="text-primary" /><span className="font-semibold">Já Agendei</span></div>
+                  <div className="grid grid-cols-3 gap-2" aria-hidden="true">
+                    {['09:00', '09:30', '10:00', '10:30', '11:00', '11:30'].map((time, timeIndex) => <span key={time} className={cn('rounded-lg border px-2 py-2 text-center text-xs', timeIndex === 1 ? 'border-primary bg-primary text-[#142552]' : 'border-white/20')}>{time}</span>)}
+                  </div>
+                </div>
               </div>
-            </motion.div>
+            )}
+            {statusLabel && <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-[#142552]/90 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">{statusLabel}</span>}
           </div>
 
           <div className="flex flex-1 flex-col">
-            <CardHeader>
-              {featured && <span className="mb-2 inline-flex w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{t.projectCard.featured}</span>}
-              <CardTitle className={featured ? "text-2xl md:text-3xl" : undefined}>{project.title}</CardTitle>
-              <CardDescription>{project.description}</CardDescription>
+            <CardHeader className="space-y-3">
+              <CardTitle className={featured ? 'text-2xl' : undefined}>{project.title}</CardTitle>
+              <CardDescription className="leading-relaxed">{project.description}</CardDescription>
             </CardHeader>
-
-            <CardContent className="flex-1">
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <Badge key={tag} variant="outline">
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
+            <CardContent className="flex-1 space-y-5">
+              {project.challenge && <div className="rounded-xl border-l-4 border-primary bg-primary/10 p-4"><p className="mb-1 text-xs font-bold uppercase tracking-wider text-primary">{t.projectCard.challenge}</p><p className="text-sm leading-relaxed text-text/75">{project.challenge}</p></div>}
+              {project.highlights && <ul className="space-y-2 text-sm text-text/70">{project.highlights.map((item) => <li key={item} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{item}</li>)}</ul>}
+              <div className="flex flex-wrap gap-2">{project.tags.map((tag) => <Badge key={tag} variant="outline">{tag}</Badge>)}</div>
             </CardContent>
-
-            <CardFooter>
-              <div className="flex flex-col gap-3 w-full sm:flex-row">
-                {hasDetails && (
-                  <Button
-                    size="sm"
-                    variant="primary"
-                    className="flex-1"
-                    onClick={() => setIsModalOpen(true)}
-                  >
-                    <Eye size={16} className="mr-1" />
-                    {t.projectCard.viewDetails}
-                  </Button>
-                )}
-                {/* {hasLiveDemo && (
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center rounded-lg border-2 border-primary px-3 py-1.5 text-sm font-medium text-primary transition-all duration-200 hover:bg-primary hover:text-text active:scale-95"
-                  >
-                    <ExternalLink size={16} className="mr-1" />
-                    {t.projectCard.viewDemo}
-                  </a>
-                )}
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center rounded-lg border-2 border-primary px-3 py-1.5 text-sm font-medium text-primary transition-all duration-200 hover:bg-primary hover:text-text active:scale-95"
-                  >
-                    <Github size={16} className="mr-1" />
-                    {hasDetails || hasLiveDemo
-                      ? t.projectCard.code
-                      : t.projectCard.viewCode}
-                  </a>
-                )} */}
-              </div>
+            <CardFooter className="flex flex-wrap gap-3">
+              {project.caseStudyUrl ? <a href={project.caseStudyUrl} className="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-[#142552] transition-colors hover:bg-[#d99a2b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">{t.projectCard.caseStudy}<ArrowRight size={17} className="ml-2" /></a> : project.details ? <Button size="sm" className="min-h-11 flex-1" onClick={() => setIsModalOpen(true)}>{t.projectCard.viewDetails}</Button> : null}
+              {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t.projectCard.viewDemo}: ${project.title}`} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-bg-secondary/50 px-3 text-text transition-colors hover:border-primary hover:text-primary"><ExternalLink size={18} /></a>}
+              {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t.projectCard.viewCode}: ${project.title}`} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-bg-secondary/50 px-3 text-text transition-colors hover:border-primary hover:text-primary"><Github size={18} /></a>}
             </CardFooter>
           </div>
         </Card>
-      </motion.div>
-
-      {hasDetails && (
-        <ProjectModal
-          project={project}
-          isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
-        />
-      )}
+      </motion.article>
+      {project.details && !project.caseStudyUrl && <ProjectModal project={project} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />}
     </>
   );
 }

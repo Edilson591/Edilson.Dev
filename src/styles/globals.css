@@ -26,6 +26,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -34,6 +35,17 @@ body {
   color: var(--text);
   transition: background-color 0.3s ease, color 0.3s ease;
   overflow-x: hidden;
+  line-height: 1.5;
+}
+
+::selection {
+  background: var(--btn-primary);
+  color: #142552;
+}
+
+:focus-visible {
+  outline: 3px solid var(--btn-primary);
+  outline-offset: 3px;
 }
 
 ::-webkit-scrollbar {
@@ -61,14 +73,14 @@ body {
 
 @layer components {
   .section-container {
-    @apply w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-16 md:py-24;
+    @apply w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-14 md:py-20;
   }
 
   .glass-effect {
     @apply bg-white/10 backdrop-blur-md border border-white/20;
   }
 
-  .dark .glass-effect {
+  [data-theme="dark"] .glass-effect {
     @apply bg-black/20 border-white/10;
   }
 }

@@ -16,10 +16,28 @@ export function useTheme() {
     const root = window.document.documentElement;
     root.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
+    window.dispatchEvent(new CustomEvent<Theme>('themechange', { detail: theme }));
   }, [theme]);
 
+  useEffect(() => {
+    const syncTheme = (event: Event) => {
+      if (event instanceof CustomEvent && (event.detail === 'light' || event.detail === 'dark')) {
+        setTheme(event.detail);
+      }
+    };
+    const syncStoredTheme = (event: StorageEvent) => {
+      if (event.key === 'theme' && (event.newValue === 'light' || event.newValue === 'dark')) setTheme(event.newValue);
+    };
+    window.addEventListener('themechange', syncTheme);
+    window.addEventListener('storage', syncStoredTheme);
+    return () => {
+      window.removeEventListener('themechange', syncTheme);
+      window.removeEventListener('storage', syncStoredTheme);
+    };
+  }, []);
+
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   }, []);
 
   const setLightTheme = useCallback(() => setTheme('light'), []);

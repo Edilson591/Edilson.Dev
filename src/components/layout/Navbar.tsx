@@ -18,6 +18,7 @@ export function Navbar() {
   const activeSection = useActiveSection();
   const [showScrollTop, setShowScrollTop] = useState(false);
   const { t } = useTranslation();
+  const isHome = window.location.pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,6 +35,10 @@ export function Navbar() {
 
   const handleNavClick = (to: string) => {
     setIsMenuOpen(false);
+    if (!isHome) {
+      window.location.href = `/#${to}`;
+      return;
+    }
     const element = document.getElementById(to);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -49,19 +54,20 @@ export function Navbar() {
         transition={{ duration: 0.5 }}
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          isScrolled ? "bg-bg/80 backdrop-blur-md shadow-lg" : "bg-transparent",
+          !isHome ? "bg-[#142552]/95 text-white shadow-lg backdrop-blur-md" : isScrolled ? "bg-bg/80 backdrop-blur-md shadow-lg" : "bg-transparent",
         )}
       >
         <Container>
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <motion.a
-              href="#hero"
+              href="/#hero"
               onClick={(e) => {
+                if (!isHome) return;
                 e.preventDefault();
                 handleNavClick("hero");
               }}
-              className="text-xl md:text-2xl font-bold text-text hover:text-primary transition-colors"
+              className={cn("text-xl md:text-2xl font-bold hover:text-primary transition-colors", isHome ? "text-text" : "text-white")}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -76,15 +82,15 @@ export function Navbar() {
                   onClick={() => handleNavClick(link.to)}
                   className={cn(
                     "relative text-sm font-medium transition-colors",
-                    activeSection === link.to
+                    isHome && activeSection === link.to
                       ? "text-primary"
-                      : "text-text hover:text-primary",
+                      : isHome ? "text-text hover:text-primary" : "text-white hover:text-primary",
                   )}
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.95 }}
                 >
                   {t.navbar[link.id as keyof typeof t.navbar]}
-                  {activeSection === link.to && (
+                  {isHome && activeSection === link.to && (
                     <motion.div
                       layoutId="activeSection"
                       className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full"
@@ -97,18 +103,19 @@ export function Navbar() {
                   )}
                 </motion.button>
               ))}
-              <ThemeToggle />
-              <LanguageToggle />
+              <ThemeToggle className={!isHome ? "text-white" : undefined} />
+              <LanguageToggle className={!isHome ? "text-white" : undefined} />
             </div>
 
             {/* Mobile Menu Button */}
             <div className="flex items-center gap-2 md:hidden">
-              <ThemeToggle />
-              <LanguageToggle />
+              <ThemeToggle className={!isHome ? "text-white" : undefined} />
+              <LanguageToggle className={!isHome ? "text-white" : undefined} />
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="p-2 text-text hover:text-primary transition-colors"
-                aria-label="Toggle menu"
+                className={cn("p-2 hover:text-primary transition-colors", isHome ? "text-text" : "text-white")}
+                aria-label={isMenuOpen ? (t.navbar.hero === "Home" ? "Close menu" : "Fechar menu") : (t.navbar.hero === "Home" ? "Open menu" : "Abrir menu")}
+                aria-expanded={isMenuOpen}
               >
                 {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -137,7 +144,7 @@ export function Navbar() {
                       onClick={() => handleNavClick(link.to)}
                       className={cn(
                         "block w-full text-left py-3 px-4 rounded-lg transition-colors",
-                        activeSection === link.to
+                        isHome && activeSection === link.to
                           ? "bg-primary/20 text-primary"
                           : "text-text hover:bg-bg-secondary/30",
                       )}
@@ -163,7 +170,7 @@ export function Navbar() {
             whileTap={{ scale: 0.9 }}
             onClick={scrollToTop}
             className="fixed bottom-6 right-6 z-50 p-3 bg-primary text-text rounded-full shadow-lg hover:shadow-xl transition-shadow"
-            aria-label="Voltar ao topo"
+            aria-label={t.navbar.hero === "Home" ? "Back to top" : "Voltar ao topo"}
           >
             <ChevronUp size={24} />
           </motion.button>

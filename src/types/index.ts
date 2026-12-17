@@ -8,6 +8,7 @@ export interface Skill {
 
 export interface Project {
   id: string;
+  slug?: string;
   title: string;
   description: string;
   image: string;
@@ -17,6 +18,10 @@ export interface Project {
   githubUrl?: string;
   category: 'personal' | 'professional';
   featured?: boolean;
+  status?: 'completed' | 'development' | 'validation';
+  challenge?: string;
+  highlights?: string[];
+  caseStudyUrl?: string;
   details?: {
     longDescription: string;
     images: string[];

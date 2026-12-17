@@ -15,10 +15,10 @@ export const translations = {
         "Plataforma de gestão escolar com foco na interface e experiência do usuário, permitindo o gerenciamento de alunos, professores, turmas e documentos acadêmicos.",
     },
     hero: {
-      greeting: "👋 Olá, eu sou",
-      subtitle: "Desenvolvedor",
+      greeting: "Olá, eu sou Edilson Luciano",
+      subtitle: "Desenvolvedor Full Stack | React, TypeScript e Node.js",
       description:
-        "Especializado em React, TypeScript e Node.js. Com 1 ano de experiência com Laravel e React, desenvolvo aplicações web modernas, performáticas e com excelente experiência do usuário.",
+        "Desenvolvo aplicações web e sistemas de gestão, atuando do front-end ao back-end. Tenho experiência com integrações de APIs, regras de negócio, bancos de dados relacionais, pagamentos e desenvolvimento de funcionalidades para sistemas reais.",
       ctaProjects: "Ver Projetos",
       ctaDownload: "Download CV",
     },
@@ -33,11 +33,11 @@ export const translations = {
     about: {
       title: "Sobre Mim",
       subtitle:
-        "Conheça um pouco mais sobre minha trajetória e experiência como desenvolvedor",
+        "Experiência aplicada a produtos, integrações e regras de negócio",
       role: "Desenvolvedor Full-Stack",
-      bio1: "Sou um desenvolvedor Full-Stack apaixonado por criar experiências digitais que fazem a diferença. Minha jornada na programação começou com uma curiosidade insaciável sobre como as coisas funcionam na web, e hoje essa curiosidade se transformou em uma carreira dedicada à excelência técnica.",
-      bio2: "Com 1 ano de experiência trabalhando com Laravel e React, tive a oportunidade de desenvolver sistemas completos em produção, desde o levantamento de requisitos até a entrega final. Essa experiência full-stack me deu uma visão completa do ciclo de desenvolvimento de software.",
-      bio3: "Atualmente, meu foco principal é o ecossistema React e TypeScript, criando aplicações modernas, escaláveis e com excelente performance. Acredito que código limpo e boas práticas são fundamentais para projetos de sucesso.",
+      bio1: "Atuo no desenvolvimento e manutenção de sistemas de gestão para os setores clínico e educacional, construindo interfaces, APIs e integrações.",
+      bio2: "Minha experiência inclui implementação de regras de negócio, modelagem de dados relacionais, autenticação, autorização e comunicação entre serviços.",
+      bio3: "Tenho interesse especial em arquitetura, qualidade e confiabilidade de software, com foco em soluções que possam evoluir sem perder clareza e segurança.",
       stats: {
         experience: "Ano com Laravel e React",
         projects: "Projetos Completos",
@@ -46,14 +46,17 @@ export const translations = {
       },
     },
     skills: {
-      title: "Minhas Habilidades",
+      title: "Competências Técnicas",
       subtitle:
-        "Tecnologias e ferramentas que utilizo para criar soluções web de alta qualidade",
+        "Conhecimentos aplicados em sistemas e projetos reais",
       categories: {
         frontend: "Front-End",
         backend: "Back-End",
         tools: "Ferramentas",
+        data: "Dados e Infraestrutura",
+        engineering: "Engenharia de Software",
       },
+      appliedIn: "Aplicado em",
       levels: {
         basic: "Básico (0-40%)",
         intermediate: "Intermediário (41-70%)",
@@ -61,8 +64,8 @@ export const translations = {
       },
     },
     projects: {
-      title: "Meus Projetos",
-      subtitle: "Projetos profissionais com foco em impacto real, usabilidade e entrega em produção",
+      title: "Projetos e Estudos de Caso",
+      subtitle: "Problemas, decisões técnicas e entregas verificáveis",
       tabs: {
         personal: "Projetos Pessoais",
         professional: "Experiência Profissional",
@@ -108,28 +111,33 @@ export const translations = {
       viewDemo: "Ver Demo",
       code: "Código",
       viewCode: "Ver Código",
+      caseStudy: "Ver estudo de caso",
+      challenge: "Desafio",
+      completed: "Concluído",
+      development: "Em desenvolvimento",
+      validation: "Em validação",
     },
     experienceData: {
       "1": {
         company: "Empresa de Plataforma Educacional",
         role: "Desenvolvedor Full-Stack (PJ)",
-        period: "2025 - Presente",
+        period: "2025 - 2026",
         description:
-          "Atuação no desenvolvimento e manutenção de uma plataforma educacional, trabalhando no back-end com Laravel/PHP e no front-end com React. Responsável pela implementação de novas funcionalidades, correção de bugs, integração com APIs e melhoria de performance do sistema. Participação na definição de regras de negócio e evolução contínua da aplicação.",
+          "Desenvolvimento e manutenção de uma plataforma educacional com Laravel/PHP no back-end. Implementação de funcionalidades, correção de falhas, integrações com APIs e tradução de regras de negócio para o sistema.",
       },
       "2": {
         company: "Plataforma de Gestão Escolar",
         role: "Desenvolvedor Front-End",
         period: "2025 - 2026",
         description:
-          "Atuação no desenvolvimento de uma plataforma educacional voltada para gestão escolar, utilizando React, JavaScript e TypeScript no front-end. Responsável pela construção de interfaces, consumo de APIs, implementação de funcionalidades e melhorias na experiência do usuário. Colaboração na evolução contínua do sistema e adaptação às regras de negócio da área educacional.",
+          "Construção e evolução de interfaces para gestão escolar com React e TypeScript, incluindo consumo de APIs, implementação de fluxos e adequação da experiência às regras do domínio educacional.",
       },
       "3": {
         company: "Projeto de Gestão de Clínica",
         role: "Desenvolvedor Full-Stack",
         period: "2026 - 2026",
         description:
-          "Desenvolvimento de uma plataforma completa para gestão de clínica médica, utilizando Node.js no back-end e React com TypeScript no front-end. Implementação de funcionalidades como agendamento de consultas, gerenciamento de pacientes, controle de usuários e dashboard com dados em tempo real. Responsável pela definição da arquitetura, criação de APIs REST, modelagem de banco de dados e aplicação de regras de negócio.",
+          "Desenvolvimento full stack de um sistema de gestão clínica com agenda, pacientes, usuários, documentos e financeiro. Atuação na arquitetura, APIs REST, modelagem relacional, permissões e integrações assíncronas.",
       },
       "4": {
         company: "Estudos e Certificações",
@@ -161,13 +169,17 @@ export const translations = {
           "Plataforma educacional com acesso restrito, área do aluno e biblioteca de conteúdos digitais como eBooks, PDFs e MP3.",
         longDescription:
           "Plataforma educacional desenvolvida para um cliente, com sistema de autenticação e controle de acesso por perfil (aluno e administrador). A área do aluno conta com uma biblioteca de conteúdos digitais onde é possível acessar eBooks, PDFs e arquivos de áudio MP3. O painel administrativo permite o gerenciamento de usuários, upload e organização dos materiais e controle de permissões. O sistema foi construído com Laravel no backend, garantindo segurança e escalabilidade, e Bootstrap no frontend para responsividade em dispositivos móveis.",
+        challenge: "Organizar conteúdos e acessos distintos para alunos e administradores.",
+        highlights: ["Controle de acesso", "Biblioteca digital", "Painel administrativo"],
       },
       "5": {
-        title: "ADQPAL - Sistema de Clínica",
+        title: "ADQPAL - Sistema de Gestão Clínica",
         description:
-          "Sistema completo de gestão clínica com cadastro de pacientes, agendamentos, prontuário eletrônico, controle financeiro e relatórios. Atuei no desenvolvimento full-stack com foco em organização de dados, usabilidade e performance.",
+          "Sistema para operação clínica, agenda, pacientes, documentos e rotinas financeiras, com integrações assíncronas e controle de acesso.",
         longDescription:
           "Sistema completo de gestão clínica desenvolvido para a ADQPAL. A plataforma oferece cadastro e histórico de pacientes, agendamento de consultas, prontuário eletrônico com anamnese e evolução clínica, controle financeiro com emissão de recibos e relatórios gerenciais. Atuei na arquitetura da aplicação, criação das APIs, modelagem do banco de dados e construção da interface com React e TypeScript. O backend em Node.js com PostgreSQL foi estruturado para manter integridade, organização e performance no armazenamento dos dados clínicos.",
+        challenge: "Centralizar regras clínicas e integrações financeiras com consistência.",
+        highlights: ["Agenda e prontuários", "Permissões por perfil", "Filas e idempotência"],
       },
       "6": {
         title: "Sledu - Sistema de Gestão Escolar",
@@ -183,6 +195,12 @@ export const translations = {
         longDescription:
           "Portfólio pessoal criado para reunir minha apresentação profissional, habilidades técnicas, experiências, projetos em destaque e formulário de contato. A aplicação conta com tema claro e escuro, tradução entre português e inglês, animações com Framer Motion, componentes reutilizáveis e integração com EmailJS para envio de mensagens.",
       },
+      "8": {
+        title: "Já Agendei - Plataforma de Agendamentos",
+        description: "Projeto em desenvolvimento para estudar concorrência, reservas temporárias e consistência entre agendamento e pagamento.",
+        challenge: "Evitar reservas conflitantes quando diferentes usuários disputam o mesmo horário.",
+        highlights: ["Escopo em validação", "Reservas temporárias planejadas", "Stack a confirmar"],
+      },
     },
   },
   en: {
@@ -192,10 +210,10 @@ export const translations = {
         "School management platform focused on interface and user experience, allowing management of students, teachers, classes, and academic documents.",
     },
     hero: {
-      greeting: "👋 Hi, I'm",
-      subtitle: "Developer",
+      greeting: "Hi, I'm Edilson Luciano",
+      subtitle: "Full Stack Developer | React, TypeScript, and Node.js",
       description:
-        "Specialized in React, TypeScript, and Node.js. With 1 year of experience using Laravel and React, I build modern, high-performance web applications with excellent user experience.",
+        "I build web applications and management systems across front-end and back-end. My experience includes API integrations, business rules, relational databases, payments, and features for real-world systems.",
       ctaProjects: "View Projects",
       ctaDownload: "Download CV",
     },
@@ -210,11 +228,11 @@ export const translations = {
     about: {
       title: "About Me",
       subtitle:
-        "Learn a little more about my journey and experience as a developer",
+        "Experience applied to products, integrations, and business rules",
       role: "Full-Stack Developer",
-      bio1: "I'm a Full-Stack developer passionate about creating digital experiences that make a difference. My programming journey began with an insatiable curiosity about how things work on the web, and today that curiosity has turned into a career dedicated to technical excellence.",
-      bio2: "With 1 year of experience working with Laravel and React, I had the opportunity to develop complete systems in production, from requirements gathering to final delivery. This full-stack experience gave me a complete view of the software development cycle.",
-      bio3: "Currently, my main focus is the React and TypeScript ecosystem, building modern, scalable applications with excellent performance. I believe clean code and best practices are fundamental for successful projects.",
+      bio1: "I develop and maintain management systems for clinical and educational contexts, building interfaces, APIs, and integrations.",
+      bio2: "My experience includes business rules, relational data modeling, authentication, authorization, and communication between services.",
+      bio3: "I am particularly interested in architecture, quality, and software reliability, focusing on solutions that can evolve without losing clarity or security.",
       stats: {
         experience: "Year with Laravel and React",
         projects: "Completed Projects",
@@ -223,14 +241,17 @@ export const translations = {
       },
     },
     skills: {
-      title: "My Skills",
+      title: "Technical Skills",
       subtitle:
-        "Technologies and tools I use to create high-quality web solutions",
+        "Knowledge applied across real systems and projects",
       categories: {
         frontend: "Front-End",
         backend: "Back-End",
         tools: "Tools",
+        data: "Data and Infrastructure",
+        engineering: "Software Engineering",
       },
+      appliedIn: "Applied in",
       levels: {
         basic: "Basic (0-40%)",
         intermediate: "Intermediate (41-70%)",
@@ -238,8 +259,8 @@ export const translations = {
       },
     },
     projects: {
-      title: "My Projects",
-      subtitle: "Professional projects focused on real impact, usability, and production delivery",
+      title: "Projects and Case Studies",
+      subtitle: "Problems, technical decisions, and verifiable deliveries",
       tabs: {
         personal: "Personal Projects",
         professional: "Professional Experience",
@@ -285,6 +306,11 @@ export const translations = {
       viewDemo: "View Demo",
       code: "Code",
       viewCode: "View Code",
+      caseStudy: "View case study",
+      challenge: "Challenge",
+      completed: "Completed",
+      development: "In development",
+      validation: "Pending validation",
     },
     experienceData: {
       "1": {
@@ -292,21 +318,21 @@ export const translations = {
         role: "Full-Stack Developer (Freelance)",
         period: "2025 - Present",
         description:
-          "Worked on the development and maintenance of an educational platform, handling the back-end with Laravel/PHP and the front-end with React. Responsible for implementing new features, fixing bugs, integrating with APIs, and improving system performance. Participated in defining business rules and the continuous evolution of the application.",
+          "Developed and maintained an educational platform with Laravel/PHP on the backend. Implemented features, fixed defects, integrated APIs, and translated business rules into the system.",
       },
       "2": {
         company: "School Management Platform",
         role: "Front-End Developer",
-        period: "2025 - 2026",
+        period: "2025 - Present",
         description:
-          "Worked on the development of an educational platform focused on school management, using React, JavaScript, and TypeScript on the front-end. Responsible for building interfaces, consuming APIs, implementing features, and improving user experience. Collaborated on the continuous evolution of the system and adaptation to business rules in the educational field.",
+          "Built and evolved school-management interfaces with React and TypeScript, including API consumption, user flows, and adaptation to educational business rules.",
       },
       "3": {
         company: "Clinic Management Project",
         role: "Full-Stack Developer",
         period: "2026 - 2026",
         description:
-          "Development of a complete platform for medical clinic management, using Node.js on the back-end and React with TypeScript on the front-end. Implementation of features such as appointment scheduling, patient management, user control, and a real-time data dashboard. Responsible for defining the architecture, creating REST APIs, database modeling, and applying business rules.",
+          "Full-stack development of a clinic management system covering scheduling, patients, users, documents, and finance. Worked on architecture, REST APIs, relational modeling, permissions, and asynchronous integrations.",
       },
       "4": {
         company: "Studies and Certifications",
@@ -338,13 +364,17 @@ export const translations = {
           "Educational platform with restricted access, student area, and library of digital content such as eBooks, PDFs, and MP3.",
         longDescription:
           "Educational platform developed for a client, with an authentication system and access control by profile (student and administrator). The student area has a digital content library where you can access eBooks, PDFs, and MP3 audio files. The admin panel allows user management, upload and organization of materials, and permission control. The system was built with Laravel on the backend, ensuring security and scalability, and Bootstrap on the frontend for mobile responsiveness.",
+        challenge: "Organize content and distinct access levels for students and administrators.",
+        highlights: ["Access control", "Digital library", "Admin dashboard"],
       },
       "5": {
-        title: "ADQPAL - Clinic System",
+        title: "ADQPAL - Clinic Management System",
         description:
-          "Complete clinic management system with patient registration, scheduling, electronic medical records, financial control, and reports. I worked on full-stack development focused on data organization, usability, and performance.",
+          "System for clinical operations, scheduling, patients, documents, and financial routines, with asynchronous integrations and access control.",
         longDescription:
           "Complete clinical management system developed for ADQPAL. The platform offers patient registration and history, appointment scheduling, electronic medical records with anamnesis and clinical evolution, financial control with receipt issuance, and management reports. I worked on the application architecture, API creation, database modeling, and interface development with React and TypeScript. The Node.js backend with PostgreSQL was structured to keep clinical data organized, consistent, and performant.",
+        challenge: "Centralize clinical rules and financial integrations with consistency.",
+        highlights: ["Scheduling and records", "Role permissions", "Queues and idempotency"],
       },
       "6": {
         title: "Sledu - School Management System",
@@ -359,6 +389,12 @@ export const translations = {
           "Personal portfolio developed with React, TypeScript, Vite, and Tailwind CSS to present projects, skills, experience, and contact information.",
         longDescription:
           "Personal portfolio created to bring together my professional presentation, technical skills, experience, featured projects, and contact form. The application includes light and dark themes, Portuguese and English translation, animations with Framer Motion, reusable components, and EmailJS integration for sending messages.",
+      },
+      "8": {
+        title: "Já Agendei - Scheduling Platform",
+        description: "Project in development exploring concurrency, temporary holds, and consistency between scheduling and payment.",
+        challenge: "Prevent conflicting bookings when different users compete for the same time slot.",
+        highlights: ["Scope pending validation", "Temporary holds planned", "Stack to be confirmed"],
       },
     },
   },
