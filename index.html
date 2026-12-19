@@ -44,13 +44,17 @@
       </footer>
     </div>
     <script>
-      if (!window.toolManager && typeof navigator.modelContext?.registerTool === 'function') {
-        navigator.modelContext.registerTool({
+      if (typeof navigator.modelContext?.registerTool === 'function') {
+        try {
+          navigator.modelContext.registerTool({
           name: 'consultar_portfolio',
           description: 'Consulta informações públicas e links do portfólio de Edilson Luciano.',
           inputSchema: { type: 'object', properties: {} },
           execute: async () => ({ content: [{ type: 'text', text: 'Edilson Luciano é desenvolvedor Full-Stack. Portfólio: https://devedilson.com.br/; projetos: https://devedilson.com.br/#projects; contato: edilson591@gmail.com.' }] })
-        });
+          });
+        } catch (error) {
+          console.error('Não foi possível registrar a ferramenta WebMCP:', error);
+        }
       }
     </script>
     <script type="module" src="/src/main.tsx"></script>

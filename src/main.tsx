@@ -23,7 +23,11 @@ const toolManager = (window as Window & {
   };
 }).toolManager;
 
-if (toolManager) {
+const legacyModelContext = (navigator as Navigator & {
+  modelContext?: { registerTool?: unknown };
+}).modelContext;
+
+if (toolManager && typeof legacyModelContext?.registerTool !== "function") {
   void toolManager.registerTool({
     name: tool.name,
     execute: tool.execute,
