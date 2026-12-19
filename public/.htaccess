@@ -4,11 +4,10 @@
   RewriteCond %{REQUEST_METHOD} =GET
   RewriteCond %{HTTP_ACCEPT} (^|[,[:space:]])text/markdown([,;[:space:]]|$) [NC]
   RewriteRule ^$ /index.md [L]
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
 </IfModule>
+
+Options -Indexes
+ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
   <Files "index.html">
