@@ -21,6 +21,10 @@ export function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const fields = new FormData(e.currentTarget as HTMLFormElement);
+    const name = String(fields.get('name') ?? '');
+    const email = String(fields.get('email') ?? '');
+    const message = String(fields.get('message') ?? '');
     setIsSubmitting(true);
 
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -38,11 +42,11 @@ export function Contact() {
         serviceId,
         templateId,
         {
-          name: formData.name,
-          from_name: formData.name,
-          email: formData.email,
-          reply_to: formData.email,
-          message: formData.message,
+          name,
+          from_name: name,
+          email,
+          reply_to: email,
+          message,
         },
         { publicKey },
       );
@@ -91,7 +95,7 @@ export function Contact() {
       icon: Phone,
       label: t.contact.phone,
       value: "+55 (82) 99622-7970",
-      href: "#",
+      href: "tel:+5582996227970",
     },
     {
       icon: MapPin,
@@ -151,7 +155,7 @@ export function Contact() {
                   transition={{ delay: index * 0.1 }}
                   whileHover={{ x: 5 }}
                   onClick={(e) => {
-                    if (item.label !== "Email") {
+                    if (item.href === "#") {
                       e.preventDefault();
                     }
                   }}
@@ -205,6 +209,7 @@ export function Contact() {
           >
             <form
               onSubmit={handleSubmit}
+              {...{ toolname: 'enviar_mensagem', tooldescription: 'Envia uma mensagem de contato para Edilson Luciano com nome, e-mail e mensagem.' }}
               className="p-8 rounded-2xl bg-bg-secondary/20 border border-bg-secondary/30"
             >
               <div className="space-y-6">
