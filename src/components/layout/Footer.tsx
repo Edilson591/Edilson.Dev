@@ -103,6 +103,16 @@ export function Footer() {
                   <Mail size={20} />
                 </motion.a>
               </div>
+              <form
+                action="/contact"
+                method="get"
+                {...{ toolname: 'abrir_contato', tooldescription: 'Abre a página com os canais públicos de contato de Edilson Luciano.' }}
+                className="mt-4"
+              >
+                <button type="submit" className="text-text/70 hover:text-primary transition-colors text-sm underline">
+                  Ver canais de contato
+                </button>
+              </form>
             </div>
           </div>
 
