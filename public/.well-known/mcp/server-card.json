@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "edilson-dev-portfolio",
+    "title": "Edilson.Dev — Portfólio",
+    "version": "1.0.0"
+  },
+  "description": "Servidor MCP de leitura das informações públicas do portfólio de Edilson Luciano.",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://devedilson.com.br/mcp.php"
+  },
+  "capabilities": { "tools": { "listChanged": false } },
+  "authentication": { "required": false, "schemes": [] },
+  "tools": [
+    {
+      "name": "consultar_portfolio",
+      "description": "Consulta informações públicas, projetos e contatos de Edilson Luciano.",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+    }
+  ]
+}
