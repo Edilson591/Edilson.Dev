@@ -1,0 +1,15 @@
+# Edilson.Dev
+
+> Portfólio de Edilson Luciano, desenvolvedor Full-Stack com experiência em React, TypeScript, Node.js e Laravel.
+
+## Páginas principais
+
+- [Portfólio em Markdown](https://devedilson.com.br/index.md): apresentação, projetos e contato.
+- [Sobre](https://devedilson.com.br/#about): trajetória e habilidades.
+- [Projetos](https://devedilson.com.br/#projects): trabalhos apresentados no portfólio.
+- [AdqPal](https://devedilson.com.br/projetos/adqpal/): estudo de caso.
+- [Já Agendei](https://devedilson.com.br/projetos/ja-agendei/): estudo de caso.
+- [Contato](https://devedilson.com.br/#contact): canais para falar com Edilson.
+- [Termos de uso](https://devedilson.com.br/termos.html): informações de uso do site.
+
+Contato: edilson591@gmail.com

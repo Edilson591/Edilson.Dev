@@ -52,14 +52,16 @@ export function Footer() {
               <ul className="space-y-2">
                 {navLinks.slice(1).map((link) => (
                   <li key={link.id}>
-                    <button
-                      onClick={() => handleNavClick(link.to)}
+                    <a
+                      href={`/#${link.to}`}
+                      onClick={(e) => { if (isHome) { e.preventDefault(); handleNavClick(link.to); } }}
                       className="text-text/70 hover:text-primary transition-colors text-sm"
                     >
                       {t.navbar[link.id as keyof typeof t.navbar]}
-                    </button>
+                    </a>
                   </li>
                 ))}
+                <li><a href="/termos.html" className="text-text/70 hover:text-primary transition-colors text-sm">Termos de uso</a></li>
               </ul>
             </div>
 

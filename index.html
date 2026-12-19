@@ -14,6 +14,7 @@
     <meta property="og:image" content="https://devedilson.com.br/Imagens/profile-photo.webp" />
     <meta property="og:locale" content="pt_BR" />
     <link rel="canonical" href="https://devedilson.com.br/" />
+    <link rel="alternate" type="text/markdown" href="https://devedilson.com.br/index.md" title="Portfólio em Markdown" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Edilson Luciano | Desenvolvedor Full-Stack" />
     <meta name="twitter:description" content="Projetos e estudos de caso em React, TypeScript, Node.js e Laravel." />
@@ -23,11 +24,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Person","name":"Edilson Luciano","url":"https://devedilson.com.br/","sameAs":["https://github.com/edilson591","https://www.linkedin.com/in/edilsonluciano/"],"jobTitle":"Desenvolvedor Full-Stack"}
+      {"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://devedilson.com.br/#edilson","name":"Edilson Luciano","url":"https://devedilson.com.br/","email":"edilson591@gmail.com","sameAs":["https://github.com/edilson591","https://www.linkedin.com/in/edilsonluciano/"],"jobTitle":"Desenvolvedor Full-Stack","knowsAbout":["React","TypeScript","Node.js","Laravel"]},{"@type":"WebSite","@id":"https://devedilson.com.br/#website","url":"https://devedilson.com.br/","name":"Edilson.Dev","inLanguage":"pt-BR","publisher":{"@id":"https://devedilson.com.br/#edilson"}},{"@type":"ProfilePage","@id":"https://devedilson.com.br/#page","url":"https://devedilson.com.br/","name":"Edilson Luciano | Desenvolvedor Full-Stack","isPartOf":{"@id":"https://devedilson.com.br/#website"},"mainEntity":{"@id":"https://devedilson.com.br/#edilson"}}]}
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <header><nav aria-label="Navegação principal"><a href="/#about">Sobre</a> · <a href="/#projects">Projetos</a> · <a href="/#contact">Contato</a> · <a href="/termos.html">Termos de uso</a></nav></header>
+      <main>
+        <h1>Edilson Luciano — Desenvolvedor Full-Stack</h1>
+        <section id="about"><h2>Sobre</h2><p>Sou desenvolvedor Full-Stack e apresento neste portfólio minha trajetória, habilidades e projetos. Trabalho com React, TypeScript, Node.js e Laravel.</p></section>
+        <section id="projects"><h2>Projetos</h2><p>Conheça meus estudos de caso de sistemas de gestão:</p><ul><li><a href="/projetos/adqpal/">AdqPal</a></li><li><a href="/projetos/ja-agendei/">Já Agendei</a></li></ul></section>
+        <section id="contact"><h2>Contato</h2><p>Entre em contato por <a href="mailto:edilson591@gmail.com">edilson591@gmail.com</a> ou visite meus perfis no <a href="https://github.com/edilson591">GitHub</a> e no <a href="https://www.linkedin.com/in/edilsonluciano/">LinkedIn</a>.</p></section>
+      </main>
+      <footer><a href="/termos.html">Termos de uso</a></footer>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
