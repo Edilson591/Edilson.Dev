@@ -4,18 +4,6 @@ import App from "./App";
 import "./styles/globals.css";
 import { TranslationProvider } from "./context/Transalation/TranslationProvider";
 
-// WebMCP is optional and is only available in supported browsers.
-const modelContext = (navigator as Navigator & {
-  modelContext?: {
-    registerTool: (tool: {
-      name: string;
-      description: string;
-      inputSchema: { type: "object"; properties: Record<string, never> };
-      execute: () => Promise<{ content: { type: "text"; text: string }[] }>;
-    }) => void;
-  };
-}).modelContext;
-
 const tool = {
   name: "consultar_portfolio",
   description: "Consulta informações públicas e links do portfólio de Edilson Luciano.",
@@ -45,8 +33,6 @@ if (toolManager) {
       outputSchema: { type: "object", properties: { content: { type: "array" } } },
     },
   }).catch((error: unknown) => console.error("Não foi possível registrar a ferramenta WebMCP:", error));
-} else if (typeof modelContext?.registerTool === "function") {
-  modelContext.registerTool(tool);
 }
 
 ReactDOM.createRoot(document.getElementById("root")!).render(

@@ -14,6 +14,9 @@
     <meta property="og:image" content="https://devedilson.com.br/Imagens/profile-photo.webp" />
     <meta property="og:locale" content="pt_BR" />
     <link rel="canonical" href="https://devedilson.com.br/" />
+    <link rel="about" href="https://devedilson.com.br/sobre.html" />
+    <link rel="contact" href="https://devedilson.com.br/contato.html" />
+    <link rel="terms-of-service" href="https://devedilson.com.br/termos.html" />
     <link rel="alternate" type="text/markdown" href="https://devedilson.com.br/index.md" title="Portfólio em Markdown" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Edilson Luciano | Desenvolvedor Full-Stack" />
@@ -29,7 +32,7 @@
   </head>
   <body>
     <div id="root">
-      <header><nav aria-label="Navegação principal"><a href="/sobre.html">Sobre</a> · <a href="/#projects">Projetos</a> · <a href="/contato.html">Contato</a> · <a href="/termos.html">Termos de uso</a></nav></header>
+      <header><nav aria-label="Navegação principal"><a rel="about" href="/sobre.html">Sobre</a> · <a href="/#projects">Projetos</a> · <a rel="contact" href="/contato.html">Contato</a> · <a rel="terms-of-service" href="/termos.html">Termos de uso</a></nav></header>
       <main>
         <h1>Edilson Luciano — Desenvolvedor Full-Stack</h1>
         <section id="about"><h2>Sobre</h2><p>Sou desenvolvedor Full-Stack e apresento neste portfólio minha trajetória, habilidades e projetos. Trabalho com React, TypeScript, Node.js e Laravel.</p></section>
@@ -38,6 +41,16 @@
       </main>
       <footer><a href="/termos.html">Termos de uso</a></footer>
     </div>
+    <script>
+      if (!window.toolManager && typeof navigator.modelContext?.registerTool === 'function') {
+        navigator.modelContext.registerTool({
+          name: 'consultar_portfolio',
+          description: 'Consulta informações públicas e links do portfólio de Edilson Luciano.',
+          inputSchema: { type: 'object', properties: {} },
+          execute: async () => ({ content: [{ type: 'text', text: 'Edilson Luciano é desenvolvedor Full-Stack. Portfólio: https://devedilson.com.br/; projetos: https://devedilson.com.br/#projects; contato: edilson591@gmail.com.' }] })
+        });
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
