@@ -4,6 +4,9 @@
   RewriteCond %{REQUEST_METHOD} =GET
   RewriteCond %{HTTP_ACCEPT} (^|[,[:space:]])text/markdown([,;[:space:]]|$) [NC]
   RewriteRule ^$ /index.md [L]
+  RewriteRule ^about/?$ /sobre.html [L]
+  RewriteRule ^contact/?$ /contato.html [L]
+  RewriteRule ^terms/?$ /termos.html [L]
 </IfModule>
 
 Options -Indexes

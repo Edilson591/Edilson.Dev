@@ -61,9 +61,9 @@ export function Footer() {
                     </a>
                   </li>
                 ))}
-                <li><a href="/sobre.html" className="text-text/70 hover:text-primary transition-colors text-sm">Sobre Edilson</a></li>
-                <li><a href="/contato.html" className="text-text/70 hover:text-primary transition-colors text-sm">Página de contato</a></li>
-                <li><a href="/termos.html" className="text-text/70 hover:text-primary transition-colors text-sm">Termos de uso</a></li>
+                <li><a href="/about" className="text-text/70 hover:text-primary transition-colors text-sm">Sobre Edilson</a></li>
+                <li><a href="/contact" className="text-text/70 hover:text-primary transition-colors text-sm">Página de contato</a></li>
+                <li><a href="/terms" className="text-text/70 hover:text-primary transition-colors text-sm">Termos de uso</a></li>
               </ul>
             </div>
 
